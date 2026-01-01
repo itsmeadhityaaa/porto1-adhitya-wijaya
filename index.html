@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio | Adhitya Wijaya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#fff7ed;
+  color:#3b1d1d;
+}
+
+/* ===== HEADER / NAVBAR ===== */
+header{
+  background:linear-gradient(
+    90deg,
+    #dc2626,
+    #fbff00
+  );
+  padding:15px 10%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+header h1{
+  color:white;
+  font-size:22px;
+}
+
+nav a{
+  color:white;
+  margin-left:20px;
+  text-decoration:none;
+  font-weight:500;
+}
+
+nav a:hover{
+  text-decoration:underline;
+}
+
+/* ===== SECTION ===== */
+section{
+  padding:80px 10%;
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:85vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+
+  background:
+    linear-gradient(
+      rgba(120,20,20,0.6),
+      rgba(255,170,60,0.55)
+    ),
+    url("./pct/bg.jpg");
+
+  background-size:110%;
+  background-position:center;
+  color:white;
+  border-radius:0 0 40px 40px;
+}
+
+.hero-text{
+  max-width:500px;
+}
+
+.hero-text h2{
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.hero-text p{
+  margin-bottom:20px;
+  line-height:1.6;
+}
+
+/* FOTO PROFIL */
+.hero-img img{
+  width:260px;
+  border-radius:50%;
+  border:4px solid rgba(255,255,255,0.8);
+  box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* ===== BUTTON ===== */
+.btn{
+  padding:10px 24px;
+  background:linear-gradient(
+    45deg,
+    #fc7100,
+    #ffcc00
+  );
+  color:white;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  margin-right:10px;
+  font-weight:500;
+}
+
+.btn:hover{
+  opacity:0.9;
+  transform:translateY(-2px);
+}
+
+/* ===== CARD SECTION ===== */
+.about, .skills, .projects, .contact{
+  background:white;
+  margin-top:40px;
+  border-radius:15px;
+  padding:40px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+h3{
+  margin-bottom:20px;
+  color:#b91c1c;
+  font-size:28px;
+}
+
+/* ===== SKILLS ===== */
+.skills-list span{
+  display:inline-block;
+  background:#ffedd5;
+  color:#9a3412;
+  padding:8px 15px;
+  margin:6px;
+  border-radius:20px;
+  font-size:14px;
+}
+
+/* ===== PROJECT ===== */
+.project-card{
+  background:#fff7ed;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+/* ===== MODAL ===== */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.85);
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.modal-content{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  max-width:800px;
+  width:90%;
+  max-height:90%;
+  overflow:auto;
+}
+
+.modal-content img{
+  width:100%;
+  margin-bottom:10px;
+  border-radius:10px;
+}
+
+.close-btn{
+  background:linear-gradient(45deg,#dc2626,#facc15);
+  color:white;
+  border:none;
+  padding:8px 20px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:25px;
+  background:linear-gradient(90deg,#dc2626,#f59e0b);
+  color:white;
+  margin-top:60px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .hero{
+    flex-direction:column;
+    text-align:center;
+    padding-top:120px;
+    background-size:130%;
+  }
+
+  .hero-img img{
+    margin-top:30px;
+    width:220px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ITSMEADHITYA</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h2>Halo, Saya Adhitya Wijaya</h2>
+    <p>Mahasiswa semester 1 yang tertarik pada Web Development, UI/UX, dan teknologi modern.</p>
+    <button class="btn" onclick="scrollToSection('contact')">Contact Me</button>
+  </div>
+
+  <div class="hero-img">
+    <img src="./pct/og.png" alt="Foto Adhitya">
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h3>About Me</h3>
+  <p>
+    Saya adalah lulusan SMK jurusan RPL yang antusias belajar hal baru
+    serta berpengalaman membuat website sederhana.
+  </p>
+</section>
+
+<section class="skills" id="skills">
+  <h3>My Skills</h3>
+  <div class="skills-list">
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>JavaScript</span>
+    <span>Flutter</span>
+    <span>UI/UX</span>
+    <span>Figma</span>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <h3>Projects</h3>
+  <div class="project-card">
+    <h4>jastipin Web</h4>
+    <p>aplikasi mobile yang dibuat menggunakan flutter bersama team</p>
+    <button class="btn" onclick="openModal()">View Project</button>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h3>Contact</h3>
+  <p>Email: aditt135r@email.com</p>
+  <p>WhatsApp: 087844708300</p>
+  <button class="btn" onclick="openWhatsApp()">Chat WhatsApp</button>
+</section>
+
+<div class="modal" id="projectModal">
+  <div class="modal-content">
+    <h3>Preview Project</h3>
+    <img src="./pct/1.png">
+    <img src="./pct/2.png">
+    <img src="./pct/3.png">
+    <img src="./pct/4.png">
+    <img src="./pct/5.png">
+    <button class="close-btn" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Adhitya Wijaya | All Rights Reserved</p>
+</footer>
+
+<script>
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView();
+}
+
+function openWhatsApp(){
+  window.open("https://wa.me/6287844708300","_blank");
+}
+
+function openModal(){
+  document.getElementById("projectModal").style.display="flex";
+}
+
+function closeModal(){
+  document.getElementById("projectModal").style.display="none";
+}
+</script>
+
+</body>
+</html>
